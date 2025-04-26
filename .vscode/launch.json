@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "C/C++ Runner: Debug Session",
+      "type": "lldb",
+      "request": "launch",
+      "args": [],
+      "cwd": "/Users/lynnhakim/epitech/OOP/Raytracer/B-OOP-400-PAR-4-1-raytracer-arthur.patrocinio-neves",
+      "program": "/Users/lynnhakim/epitech/OOP/Raytracer/B-OOP-400-PAR-4-1-raytracer-arthur.patrocinio-neves/build/Debug/outDebug"
+    }
+  ]
+}
