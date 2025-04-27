@@ -10,7 +10,7 @@ class Vector3D {
         Vector3D(double x, double y, double z);
         double length() const;
         double dot(const Vector3D& vec) const;
-
+        Vector3D operator-() const;
         Vector3D operator+ (Vector3D const& vec) const;
         Vector3D& operator+= (Vector3D const& vec);
         Vector3D operator- (Vector3D const& vec) const;

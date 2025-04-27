@@ -12,6 +12,10 @@ double Vector3D::dot(const Vector3D& vec) const {
     return _x * vec._x + _y * vec._y + _z * vec._z;
 }
 
+Vector3D Vector3D::operator-() const {
+    return Vector3D(-_x, -_y, -_z);
+}
+
 Vector3D Vector3D::operator+(Vector3D const &vec) const{
     return Vector3D(_x + vec._x, _y + vec._y, _z + vec._z);
 }
