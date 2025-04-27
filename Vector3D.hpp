@@ -1,3 +1,4 @@
+#pragma once
 #include <iostream>
 
 namespace Math {
@@ -16,9 +17,6 @@ class Vector3D {
         Vector3D& operator-= (Vector3D const& vec);
         Vector3D operator* (Vector3D const& vec) const;
         Vector3D& operator*=(const Vector3D& vec);
-        Vector3D operator/(const Vector3D& vec) const;
-        Vector3D& operator/=(const Vector3D& vec);
-
         Vector3D operator* (double scalar) const;
         Vector3D& operator*= (double scalar);
         Vector3D operator/ (double scalar) const;

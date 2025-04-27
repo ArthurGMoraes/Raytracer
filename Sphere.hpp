@@ -1,7 +1,8 @@
+#pragma once
 #include "Point3D.hpp"
 #include "Vector3D.hpp"
 #include "Ray.hpp"
-
+namespace RayTracer {
 
 class Sphere {
     public:
@@ -20,3 +21,4 @@ class Sphere {
             return discriminant > 0;
         };
 };
+}

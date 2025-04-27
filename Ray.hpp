@@ -1,3 +1,4 @@
+#pragma once
 #include "Vector3D.hpp"
 #include "Point3D.hpp"
 

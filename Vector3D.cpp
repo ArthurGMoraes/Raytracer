@@ -45,6 +45,11 @@ Vector3D& Vector3D::operator*=(Vector3D const &vec){
     return *this;
 }
 
+Vector3D Vector3D::operator*(double scalar) const
+{
+return Vector3D(_x * scalar, _y * scalar, _z * scalar);
+}
+
 Vector3D Vector3D::operator/(double scalar) const {
     return Vector3D(_x / scalar, _y / scalar, _z / scalar);
 }

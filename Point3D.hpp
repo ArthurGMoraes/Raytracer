@@ -14,12 +14,10 @@ public:
 
     Point3D operator+(const Vector3D& vec) const;
     Point3D operator-(const Vector3D& vec) const;
+    Vector3D operator-(const Point3D& other) const;
     Point3D& operator+=(const Vector3D& vec);
     Point3D& operator-=(const Vector3D& vec);
-
+    
 };
-template<typename P1, typename P2>
-Vector3D operator-(const P1& p1, const P2& p2);
-
 
 } // namespace Math
