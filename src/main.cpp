@@ -5,11 +5,14 @@
 #include "Point3D.hpp"
 #include "Vector3D.hpp"
 #include "IPrimitive.hpp"
+#include "PrimitiveFactory.hpp"
+#include "SceneLoader.hpp"
 
 #include <iostream>
 #include <vector>
 #include <memory>
 #include <algorithm>
+#include <tuple> 
 
 void write_color(const Math::Vector3D& color) {
     int ir = static_cast<int>(255.999 * std::clamp(color._x, 0.0, 1.0));
@@ -38,16 +41,9 @@ int main()
     RayTracer::Rectangle3D screen(screen_origin, screen_bottom, screen_left);
     RayTracer::Camera cam(screen);
 
-    // Create primitives list using unique_ptr
-    std::vector<std::unique_ptr<RayTracer::IPrimitive>> primitives;
 
-    primitives.push_back(std::make_unique<RayTracer::Sphere>(
-        Math::Point3D(0, 0, -1), 0.2, Math::Vector3D(1.0, 0.0, 0.0) // RED
-    ));
-
-    primitives.push_back(std::make_unique<RayTracer::Plane>(
-        Math::Point3D(0, 0, -1), Math::Vector3D(0, 0, 1), Math::Vector3D(0.0, 1.0, 0.0) // GREEN
-    ));
+    std::vector<std::unique_ptr<RayTracer::IPrimitive>> primitives = 
+        RayTracer::SceneLoader::loadScene("scenes/demo.cfg");
 
     // PPM Header
     std::cout << "P3\n" << image_width << " " << image_height << "\n255\n";

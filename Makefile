@@ -3,7 +3,7 @@ NAME = raytracer
 
 # Compiler and flags
 CXX = g++
-CXXFLAGS = -Wall -Wextra -Werror -std=c++17 -Iinclude/Math  -Iinclude/RayTracer 
+CXXFLAGS = -Wall -Wextra -Werror -std=c++17 -Iinclude/Math  -Iinclude/RayTracer -I/opt/homebrew/include
 
 # Source files
 SRCS = src/main.cpp \
@@ -11,19 +11,18 @@ SRCS = src/main.cpp \
 	src/Math/Vector3D.cpp \
 	src/RayTracer/Sphere.cpp \
 	src/RayTracer/Camera.cpp \
-	src/RayTracer/Plane.cpp
+	src/RayTracer/Plane.cpp \
+	src/RayTracer/PrimitiveFactory.cpp \
+	src/RayTracer/SceneLoader.cpp
 
 
-# Object files -> put .o in build/
 OBJS = $(SRCS:src/%.cpp=build/%.o)
 
-# Rules
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
+	$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME) -L/opt/homebrew/lib -lconfig++
 
-# Rule for building object files inside build/
 build/%.o: src/%.cpp
 	@mkdir -p $(dir $@) 
 	$(CXX) $(CXXFLAGS) -c $< -o $@
