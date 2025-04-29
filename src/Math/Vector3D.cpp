@@ -1,3 +1,4 @@
+#include <cmath>
 #include "Vector3D.hpp"
 
 namespace Math {

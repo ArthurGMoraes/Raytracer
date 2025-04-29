@@ -30,6 +30,7 @@ build/%.o: src/%.cpp
 
 clean:
 	rm -rf build/
+	rm -rf output.ppm
 
 fclean: clean
 	rm -f $(NAME)
