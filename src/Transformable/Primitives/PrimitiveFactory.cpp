@@ -2,7 +2,7 @@
 #include "Sphere.hpp"
 #include "Plane.hpp"
 
-namespace RayTracer {
+namespace Primitives {
 
 std::unique_ptr<IPrimitive> PrimitiveFactory::createPrimitive(
     const std::string& type,

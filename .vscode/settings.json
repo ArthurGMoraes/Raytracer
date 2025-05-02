@@ -51,6 +51,7 @@
 		"cmath": "cpp",
 		"vector": "cpp",
 		"algorithm": "cpp",
-		"memory": "cpp"
+		"memory": "cpp",
+		"stdexcept": "cpp"
 	}
 }

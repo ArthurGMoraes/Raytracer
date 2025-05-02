@@ -1,12 +1,12 @@
 #include "Sphere.hpp"
 #include <cmath>
 
-namespace RayTracer {
+namespace Primitives {
 
 Sphere::Sphere(const Math::Point3D& center, double radius, const Math::Vector3D& color)
     : _center(center), _radius(radius), _color(color) {}
 
-bool Sphere::hits(const Ray& ray, double& t) const {
+bool Sphere::hits(const RayTracer::Ray& ray, double& t) const {
     Math::Vector3D oc = ray._origin - _center;
     double a = ray._direction.dot(ray._direction);
     double b = 2.0 * oc.dot(ray._direction);

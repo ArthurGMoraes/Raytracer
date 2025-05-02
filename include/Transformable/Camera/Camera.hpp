@@ -4,17 +4,17 @@
 #include "Rectangle3D.hpp"
 #include "Ray.hpp"
 
-namespace RayTracer {
+namespace Camera {
 class Camera {
     public: 
     Math::Point3D origin;
-    Rectangle3D screen;
+    RayTracer::Rectangle3D screen;
     Camera();
     Camera(const RayTracer::Rectangle3D& screen);
     Camera(const Camera& other);
     Camera& operator=(const Camera& other);
     ~Camera();
 
-    Ray ray(double u, double v) const;
+    RayTracer::Ray ray(double u, double v) const;
 };
 }
