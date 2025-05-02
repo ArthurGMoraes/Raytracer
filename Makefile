@@ -13,7 +13,7 @@ SRCS = src/main.cpp \
 	src/Transformable/Camera/Camera.cpp \
 	src/Transformable/Primitives/Plane.cpp \
 	src/Transformable/Primitives/PrimitiveFactory.cpp \
-	src/Scene/SceneLoader.cpp 
+	src/Scene/SceneBuilder.cpp 
 
 OBJS = $(SRCS:src/%.cpp=build/%.o)
 
