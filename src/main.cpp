@@ -32,9 +32,9 @@ int main()
     const int image_height = 400;
 
     const double ambient_light = 0.2;
-    const Math::Vector3D light_dir = normalize(Math::Vector3D(-1, -1, -1));
+    //const Math::Vector3D light_dir = normalize(Math::Vector3D(-1, -1, -1));
 
-    Math::Point3D screen_origin(-2, -2, -1);
+    Math::Point3D screen_origin(-1, -1, -1);
     Math::Vector3D screen_bottom(4, 0, 0); // right 4 units
     Math::Vector3D screen_left(0, 4, 0);   // up 4 units
 
@@ -71,7 +71,25 @@ int main()
             if (hit_object) {
                 Math::Point3D hit_point = r._origin + r._direction * closest_t;
                 Math::Vector3D normal = (*hit_object)->getNormalAt(hit_point);
-                double brightness = ambient_light + std::max(0.0, normal.dot(-light_dir));
+                
+                //Shadow ray
+                Math::Vector3D light_dir = normalize(Math::Vector3D(-1, -1, -1));
+                Math::Point3D shadow_origin = hit_point + normal * 1e-4;
+                RayTracer::Ray shadow_ray(shadow_origin, -light_dir);
+
+                bool in_shadow = false;
+                for (auto& obj : primitives) {
+                    double shadow_t = 0;
+                    if (obj->hits(shadow_ray, shadow_t)) {
+                        in_shadow = true;
+                        break;
+                    }
+                }
+                
+                double brightness = ambient_light;
+                if (!in_shadow) {
+                    brightness += std::max(0.0, normal.dot(-light_dir));
+                }
                 brightness = std::clamp(brightness, 0.0, 1.0);
 
                 Math::Vector3D color = (*hit_object)->getColor() * brightness;

@@ -13,7 +13,9 @@ SRCS = src/main.cpp \
 	src/RayTracer/Camera.cpp \
 	src/RayTracer/Plane.cpp \
 	src/RayTracer/PrimitiveFactory.cpp \
-	src/RayTracer/SceneLoader.cpp
+	src/RayTracer/SceneLoader.cpp \
+	src/RayTracer/Cylinder.cpp \
+	src/RayTracer/Cone.cpp
 
 
 OBJS = $(SRCS:src/%.cpp=build/%.o)
