@@ -1,12 +1,12 @@
 #include "Cylinder.hpp"
 #include <cmath>
 
-namespace RayTracer {
+namespace Primitives {
 
 Cylinder::Cylinder(const Math::Point3D& center, double radius, double length, const Math::Vector3D& color)
     : _center(center), _radius(radius), _height(length), _color(color) {}
 
-bool Cylinder::hits(const Ray& ray, double& t) const {
+bool Cylinder::hits(const RayTracer::Ray& ray, double& t) const {
     // project onto XZ‑plane: (x - cx)^2 + (z - cz)^2 = r^2
     Math::Vector3D d = ray._direction;
     Math::Vector3D o = ray._origin - _center;

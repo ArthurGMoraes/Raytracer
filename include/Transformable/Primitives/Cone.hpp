@@ -5,14 +5,14 @@
 #include "Vector3D.hpp"
 #include "Point3D.hpp"
 
-namespace RayTracer {
+namespace Primitives {
 
 class Cone : public IPrimitive {
 public:
     // angle is the half‐angle at the apex, in radians
     Cone(const Math::Point3D& apex, double angle, double length, const Math::Vector3D& color);
 
-    bool hits(const Ray& ray, double& t) const override;
+    bool hits(const RayTracer::Ray& ray, double& t) const override;
     Math::Vector3D getNormalAt(const Math::Point3D& point) const override;
     Math::Vector3D getColor() const override;
 

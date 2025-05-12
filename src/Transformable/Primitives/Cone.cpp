@@ -1,12 +1,12 @@
 #include "Cone.hpp"
 #include <cmath>
 
-namespace RayTracer {
+namespace Primitives {
 
 Cone::Cone(const Math::Point3D& apex, double angle, double length, const Math::Vector3D& color)
     : _apex(apex), _k2(std::tan(angle) * std::tan(angle)), _height(length), _color(color) {}
 
-bool Cone::hits(const Ray& ray, double& t) const {
+bool Cone::hits(const RayTracer::Ray& ray, double& t) const {
     Math::Vector3D d = ray._direction;
     Math::Vector3D o = ray._origin - _apex;
     double dx = d._x, dy = d._y, dz = d._z;

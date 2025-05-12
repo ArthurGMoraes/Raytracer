@@ -13,9 +13,9 @@ SRCS = src/main.cpp \
 	src/Transformable/Camera/Camera.cpp \
 	src/Transformable/Primitives/Plane.cpp \
 	src/Transformable/Primitives/PrimitiveFactory.cpp \
-	src/Scene/SceneBuilder.cpp 
-	src/Transformable/Cylinder.cpp \
-	src/Transformable/Cone.cpp
+	src/Scene/SceneBuilder.cpp \
+	src/Transformable/Primitives/Cylinder.cpp \
+	src/Transformable/Primitives/Cone.cpp
 
 OBJS = $(SRCS:src/%.cpp=build/%.o)
 
