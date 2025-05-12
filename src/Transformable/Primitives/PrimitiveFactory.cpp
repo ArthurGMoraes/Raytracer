@@ -6,7 +6,7 @@
 #include <memory>
 #include <string>
 
-namespace RayTracer {
+namespace Primitives {
 
 std::unique_ptr<IPrimitive> PrimitiveFactory::createPrimitive(
     const std::string& type,

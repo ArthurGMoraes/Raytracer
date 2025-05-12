@@ -3,20 +3,19 @@ NAME = raytracer
 
 # Compiler and flags
 CXX = g++
-CXXFLAGS = -Wall -Wextra -Werror -std=c++17 -Iinclude/Math  -Iinclude/RayTracer -I/opt/homebrew/include
+CXXFLAGS = -Wall -Wextra -Werror -std=c++17 -Iinclude/Math  -Iinclude/RayTracer -Iinclude/Transformable/Camera  -Iinclude/Transformable/Primitives -Iinclude/Transformable/Light -Iinclude/Scene -I/opt/homebrew/include
 
 # Source files
 SRCS = src/main.cpp \
 	src/Math/Point3D.cpp \
 	src/Math/Vector3D.cpp \
-	src/RayTracer/Sphere.cpp \
-	src/RayTracer/Camera.cpp \
-	src/RayTracer/Plane.cpp \
-	src/RayTracer/PrimitiveFactory.cpp \
-	src/RayTracer/SceneLoader.cpp \
-	src/RayTracer/Cylinder.cpp \
-	src/RayTracer/Cone.cpp
-
+	src/Transformable/Primitives/Sphere.cpp \
+	src/Transformable/Camera/Camera.cpp \
+	src/Transformable/Primitives/Plane.cpp \
+	src/Transformable/Primitives/PrimitiveFactory.cpp \
+	src/Scene/SceneBuilder.cpp 
+	src/Transformable/Cylinder.cpp \
+	src/Transformable/Cone.cpp
 
 OBJS = $(SRCS:src/%.cpp=build/%.o)
 
