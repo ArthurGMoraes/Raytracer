@@ -5,6 +5,9 @@ namespace Camera {
 Camera::Camera()
     : origin(0, 0, 0), screen() {}
 
+Camera::Camera(const Math::Point3D& origin, const RayTracer::Rectangle3D& scr)
+    : origin(origin), screen(scr) {}
+
 Camera::Camera(const RayTracer::Rectangle3D& scr)
     : origin(0, 0, 0), screen(scr) {}
 

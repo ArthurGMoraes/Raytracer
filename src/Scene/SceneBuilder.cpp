@@ -31,10 +31,11 @@ SceneBuilder& SceneBuilder::loadFromFile(const std::string& filename) {
     cam["resolution"].lookupValue("height", height);
 
     // Simple flat screen setup
-    Math::Point3D origin(-2, -2, -1);
+    Math::Point3D origin(ox, oy, oz); // Use the position from the config
+    Math::Point3D screen_origin(-2, -2, -1);
     Math::Vector3D bottom(4, 0, 0);
     Math::Vector3D left(0, 4, 0);
-    _camera = std::make_unique<Camera::Camera>(RayTracer::Rectangle3D(origin, bottom, left));
+    _camera = std::make_unique<Camera::Camera>(origin, RayTracer::Rectangle3D(screen_origin, bottom, left));
 
     // PRIMITIVES
     const auto& prims = root["primitives"];
