@@ -1,20 +1,20 @@
 #pragma once
-
 #include "IPrimitive.hpp"
 
-namespace RayTracer {
+namespace Primitives {
 
-class Sphere : public IPrimitive {
+class Cylinder : public IPrimitive {
 public:
-    Sphere(const Math::Point3D& center, double radius, const Math::Vector3D& color);
+    Cylinder(const Math::Point3D& center, double radius, double length, const Math::Vector3D& color);
 
-    bool hits(const Ray& ray, double& t) const override;
+    bool hits(const RayTracer::Ray& ray, double& t) const override;
     Math::Vector3D getNormalAt(const Math::Point3D& point) const override;
     Math::Vector3D getColor() const override;
 
 private:
     Math::Point3D _center;
     double _radius;
+    double _height;
     Math::Vector3D _color;
 };
 

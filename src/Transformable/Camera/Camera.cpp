@@ -1,11 +1,11 @@
 #include "Camera.hpp"
 
-namespace RayTracer {
+namespace Camera {
 
 Camera::Camera()
     : origin(0, 0, 0), screen() {}
 
-Camera::Camera(const Rectangle3D& scr)
+Camera::Camera(const RayTracer::Rectangle3D& scr)
     : origin(0, 0, 0), screen(scr) {}
 
 Camera::Camera(const Camera& other)
@@ -21,10 +21,10 @@ Camera& Camera::operator=(const Camera& other) {
 
 Camera::~Camera() {}
 
-Ray Camera::ray(double u, double v) const {
+RayTracer::Ray Camera::ray(double u, double v) const {
     Math::Point3D target = screen.pointAt(u, v);
     Math::Vector3D direction = target - origin;
-    return Ray(origin, direction);
+    return RayTracer::Ray(origin, direction);
 }
 
 } // namespace RayTracer
