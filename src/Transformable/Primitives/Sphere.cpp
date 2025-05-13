@@ -22,7 +22,7 @@ bool Sphere::hits(const RayTracer::Ray& ray, double& t) const {
 }
 
 Math::Vector3D Sphere::getNormalAt(const Math::Point3D& point) const {
-    return (point - _center) / _radius; // normalize automatically
+    return (point - _center).normalize(); // Certifique-se de que normalize() está implementado corretamente
 }
 
 Math::Vector3D Sphere::getColor() const {

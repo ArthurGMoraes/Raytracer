@@ -21,6 +21,7 @@ class Vector3D {
         Vector3D& operator*= (double scalar);
         Vector3D operator/ (double scalar) const;
         Vector3D& operator/= (double scalar);
+        Vector3D normalize() const;
 
 };
 }

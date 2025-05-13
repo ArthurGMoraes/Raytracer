@@ -19,7 +19,7 @@ void write_color(const Math::Vector3D& color) {
 
 Math::Vector3D normalize(const Math::Vector3D& v) {
     double len = v.length();
-    return (len > 0) ? (v / len) : v;
+    return (len > 0) ? (v / len) : Math::Vector3D(0, 0, 0); // Retornar vetor nulo se o comprimento for zero
 }
 
 int main() {

@@ -1,5 +1,6 @@
-#include "Cylinder.hpp"
-#include <cmath>
+#include "Cylinder.hpp" // Certifique-se de que o cabeçalho correto está incluído
+#include "Ray.hpp"      // Para a definição de RayTracer::Ray
+#include <cmath>        // Para funções matemáticas como std::sqrt
 
 namespace Primitives {
 
@@ -36,8 +37,9 @@ bool Cylinder::hits(const RayTracer::Ray& ray, double& t) const {
 }
 
 Math::Vector3D Cylinder::getNormalAt(const Math::Point3D& point) const {
-    Math::Vector3D n{ point._x - _center._x, 0.0, point._z - _center._z };
-    return n;
+    Math::Vector3D normal = point - _center;
+    normal._y = 0; // Ignorar a componente Y para cilindros
+    return normal.normalize(); // Certifique-se de que normalize() está implementado corretamente
 }
 
 Math::Vector3D Cylinder::getColor() const {

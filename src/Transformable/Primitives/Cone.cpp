@@ -38,13 +38,9 @@ bool Cone::hits(const RayTracer::Ray& ray, double& t) const {
 }
 
 Math::Vector3D Cone::getNormalAt(const Math::Point3D& point) const {
-    // gradient of x^2+z^2 - k^2 y^2 = 0
-    Math::Vector3D n{
-        point._x - _apex._x,
-        -_k2 * (point._y - _apex._y),
-        point._z - _apex._z
-    };
-    return n;
+    Math::Vector3D v = point - _apex;
+    v._y = -std::sqrt(v._x * v._x + v._z * v._z) / std::tan(std::atan(std::sqrt(_k2)));
+    return v.normalize(); // Certifique-se de que normalize() está implementado corretamente
 }
 
 Math::Vector3D Cone::getColor() const {
