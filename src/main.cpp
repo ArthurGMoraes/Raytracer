@@ -82,7 +82,22 @@ int main() {
 
                 double brightness = ambient_total;
                 for (const auto& dir : directional_dirs) {
-                    brightness += std::max(0.0, normal.dot(-dir));
+                    // Shadow
+                    Math::Vector3D light_dir = -dir;
+                    Math::Point3D shadow_origin = hit_point + normal * 1e-4;
+                    RayTracer::Ray shadow_ray(shadow_origin, light_dir);
+
+                    bool in_shadow = false;
+                    for (const auto& primitive : primitives) {
+                        double t_shadow = 0;
+                        if (primitive->hits(shadow_ray, t_shadow)) {
+                            in_shadow = true;
+                            break;
+                        }
+                    }
+                    if (!in_shadow) {
+                        brightness += std::max(0.0, normal.dot(-dir));
+                    }
                 }
 
                 brightness = std::clamp(brightness, 0.0, 1.0);
