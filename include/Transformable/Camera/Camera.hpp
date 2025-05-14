@@ -9,9 +9,10 @@ class Camera {
     public: 
     Math::Point3D origin;
     RayTracer::Rectangle3D screen;
+    int width, height;
 
     Camera();
-    Camera(const Math::Point3D& origin, const RayTracer::Rectangle3D& screen); // New constructor
+    Camera(const Math::Point3D& origin, const RayTracer::Rectangle3D& screen, int width, int height); // New constructor
     Camera(const RayTracer::Rectangle3D& screen);
     Camera(const Camera& other);
     Camera& operator=(const Camera& other);
