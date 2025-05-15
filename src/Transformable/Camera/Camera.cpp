@@ -6,8 +6,8 @@ namespace Camera {
 Camera::Camera()
     : origin(0, 0, 0), screen() {}
 
-Camera::Camera(const Math::Point3D& origin, const RayTracer::Rectangle3D& scr)
-    : origin(origin), screen(scr) {}
+Camera::Camera(const Math::Point3D& origin, const RayTracer::Rectangle3D& scr, int width, int height, double fov)
+    : origin(origin), screen(scr), width(width), height(height), fov(fov) {}
 
 Camera::Camera(const RayTracer::Rectangle3D& scr)
     : origin(0, 0, 0), screen(scr) {}
@@ -26,7 +26,7 @@ Camera& Camera::operator=(const Camera& other) {
 Camera::~Camera() {}
 
 RayTracer::Ray Camera::ray(double u, double v) const {
-    double fov = 120.0;
+    double fov = this->fov;
     double aspect = this->width / this->height;
     
     double px = (2.0 * u - 1.0) * aspect * std::tan(fov * 0.5 * M_PI / 180.0);

@@ -35,7 +35,7 @@ SceneBuilder& SceneBuilder::loadFromFile(const std::string& filename) {
     Math::Point3D screen_origin(-2, -2, -1);
     Math::Vector3D bottom(4, 0, 0);
     Math::Vector3D left(0, 4, 0);
-    _camera = std::make_unique<Camera::Camera>(origin, RayTracer::Rectangle3D(screen_origin, bottom, left));
+    _camera = std::make_unique<Camera::Camera>(origin, RayTracer::Rectangle3D(screen_origin, bottom, left), width, height, fov);
 
     // PRIMITIVES
     const auto& prims = root["primitives"];
