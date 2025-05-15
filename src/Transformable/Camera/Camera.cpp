@@ -26,7 +26,7 @@ Camera& Camera::operator=(const Camera& other) {
 Camera::~Camera() {}
 
 RayTracer::Ray Camera::ray(double u, double v) const {
-    double fov = 90.0;
+    double fov = 120.0;
     double aspect = this->width / this->height;
     
     double px = (2.0 * u - 1.0) * aspect * std::tan(fov * 0.5 * M_PI / 180.0);
