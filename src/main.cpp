@@ -1,4 +1,5 @@
 #include "SceneBuilder.hpp"
+#include "SceneDirector.hpp"
 #include "Scene.hpp"
 #include "Ray.hpp"
 #include "Vector3D.hpp"
@@ -18,18 +19,22 @@ void write_color(const Math::Vector3D& color) {
 
 Math::Vector3D normalize(const Math::Vector3D& v) {
     double len = v.length();
-    return (len > 0) ? (v / len) : Math::Vector3D(0, 0, 0); // Retornar vetor nulo se o comprimento for zero
+    return (len > 0) ? (v / len) : Math::Vector3D(0, 0, 0);
 }
 
 int main() {
-    // Build scene from config
-    std::unique_ptr<Scene::Scene> scene;
+
+
+    // Create builder and use director to build scene from config
+    Scene::SceneBuilder builder;
     try {
-        scene = Scene::SceneBuilder().loadFromFile("scenes/demo.cfg").build();
+        Scene::SceneDirector::constructFromFile("scenes/demo.cfg", builder);
     } catch (const std::exception& e) {
         std::cerr << "Scene loading error: " << e.what() << std::endl;
         return 84;
     }
+
+    std::unique_ptr<Scene::Scene> scene = builder.build();
 
     const Camera::Camera& cam = scene->getCamera();
     const auto& primitives = scene->getPrimitives();
