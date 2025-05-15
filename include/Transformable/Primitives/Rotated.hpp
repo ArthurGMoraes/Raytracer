@@ -19,7 +19,6 @@ private:
     std::unique_ptr<IPrimitive> _base;
     Math::Vector3D _rotation_deg;
 
-    // utilitários internos
     Math::Point3D rotatePoint(const Math::Point3D& p, bool inverse) const;
     Math::Vector3D rotateVector(const Math::Vector3D& v, bool inverse) const;
 };
