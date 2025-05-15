@@ -14,21 +14,21 @@ Math::Point3D Rotated::rotatePoint(const Math::Point3D& p, bool inverse) const {
     Math::Vector3D v = {p._x, p._y, p._z};
     Math::Vector3D r = _rotation_deg * (inverse ? -1 : 1);
 
-    // Rotação em torno de X
+    // Rotation around X
     double rx = deg2rad(r._x);
     double y = v._y * cos(rx) - v._z * sin(rx);
     double z = v._y * sin(rx) + v._z * cos(rx);
     v._y = y;
     v._z = z;
 
-    // Rotação em torno de Y
+    // Rotation around Y
     double ry = deg2rad(r._y);
     double x = v._x * cos(ry) + v._z * sin(ry);
     z = -v._x * sin(ry) + v._z * cos(ry);
     v._x = x;
     v._z = z;
 
-    // Rotação em torno de Z
+    // Rotation around Z
     double rz = deg2rad(r._z);
     x = v._x * cos(rz) - v._y * sin(rz);
     y = v._x * sin(rz) + v._y * cos(rz);
@@ -54,7 +54,7 @@ bool Rotated::hits(const RayTracer::Ray& ray, double& t) const {
 Math::Vector3D Rotated::getNormalAt(const Math::Point3D& point) const {
     Math::Point3D unrotated_point = rotatePoint(point, true);
     Math::Vector3D normal = _base->getNormalAt(unrotated_point);
-    return rotateVector(normal, false); // volta à orientação global
+    return rotateVector(normal, false); // go back to global orientation
 }
 
 Math::Vector3D Rotated::getColor() const {
