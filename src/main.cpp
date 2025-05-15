@@ -22,9 +22,6 @@ Math::Vector3D normalize(const Math::Vector3D& v) {
 }
 
 int main() {
-    const int image_width = 400;
-    const int image_height = 400;
-
     // Build scene from config
     std::unique_ptr<Scene::Scene> scene;
     try {
@@ -37,6 +34,9 @@ int main() {
     const Camera::Camera& cam = scene->getCamera();
     const auto& primitives = scene->getPrimitives();
     const auto& lights = scene->getLights();
+
+    const int image_width = cam.width;
+    const int image_height = cam.height;
 
     // Process lights
     double ambient_total = 0.0;
