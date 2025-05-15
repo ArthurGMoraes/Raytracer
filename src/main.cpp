@@ -1,6 +1,5 @@
 #include "SceneBuilder.hpp"
 #include "Scene.hpp"
-
 #include "Ray.hpp"
 #include "Vector3D.hpp"
 #include "Point3D.hpp"
