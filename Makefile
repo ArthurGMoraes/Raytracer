@@ -14,6 +14,7 @@ SRCS = src/main.cpp \
 	src/Transformable/Primitives/Plane.cpp \
 	src/Transformable/Primitives/PrimitiveFactory.cpp \
 	src/Scene/SceneBuilder.cpp \
+	src/Scene/SceneDirector.cpp \
 	src/Transformable/Primitives/Cylinder.cpp \
 	src/Transformable/Primitives/Cone.cpp \
 	src/Transformable/Primitives/Rotated.cpp

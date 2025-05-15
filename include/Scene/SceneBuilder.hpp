@@ -2,14 +2,24 @@
 #pragma once
 
 #include "Scene.hpp"
+#include "Camera.hpp"
+#include "IPrimitive.hpp"
+#include "ILight.hpp"
 
+#include <memory>
+#include <vector>
 #include <string>
 
 namespace Scene {
 
     class SceneBuilder {
     public:
-        SceneBuilder& loadFromFile(const std::string& filename);
+        SceneBuilder& reset();
+
+        SceneBuilder& setCamera(std::unique_ptr<Camera::Camera> camera);
+        SceneBuilder& addPrimitive(std::unique_ptr<Primitives::IPrimitive> primitive);
+        SceneBuilder& addLight(std::unique_ptr<Light::ILight> light);
+
         std::unique_ptr<Scene> build();
 
     private:
