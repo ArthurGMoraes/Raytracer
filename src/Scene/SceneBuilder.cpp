@@ -53,7 +53,17 @@ SceneBuilder& SceneBuilder::loadFromFile(const std::string& filename) {
         Math::Vector3D param_vec(param["x"], param["y"], param["z"]);
         Math::Vector3D color(col["r"], col["g"], col["b"]);
 
-        _primitives.push_back(Primitives::PrimitiveFactory::createPrimitive(type, position, param_vec, color));
+        Math::Vector3D rotation(0, 0, 0);
+        if (prim.exists("rotation")) {
+            const auto& rot = prim["rotation"];
+            rotation = Math::Vector3D(rot["x"], rot["y"], rot["z"]);
+        }
+
+        _primitives.push_back(
+            Primitives::PrimitiveFactory::createPrimitive(type, position, param_vec, color, rotation)
+        );
+
+        //0_primitives.push_back(Primitives::PrimitiveFactory::createPrimitive(type, position, param_vec, color));
     }
 
     // LIGHTS
