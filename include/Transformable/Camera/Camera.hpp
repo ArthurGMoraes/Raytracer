@@ -9,6 +9,7 @@ class Camera {
     public: 
     Math::Point3D origin;
     RayTracer::Rectangle3D screen;
+    int width, height;
 
     Camera();
     Camera(const Math::Point3D& origin, const RayTracer::Rectangle3D& screen); // New constructor

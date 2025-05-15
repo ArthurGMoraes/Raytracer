@@ -1,4 +1,5 @@
 #include "Camera.hpp"
+#include <cmath>
 
 namespace Camera {
 
@@ -25,8 +26,13 @@ Camera& Camera::operator=(const Camera& other) {
 Camera::~Camera() {}
 
 RayTracer::Ray Camera::ray(double u, double v) const {
-    Math::Point3D target = screen.pointAt(u, v);
-    Math::Vector3D direction = target - origin;
+    double fov = 90.0;
+    double aspect = this->width / this->height;
+    
+    double px = (2.0 * u - 1.0) * aspect * std::tan(fov * 0.5 * M_PI / 180.0);
+    double py = (2.0 * v - 1.0) * std::tan(fov * 0.5 * M_PI / 180.0);
+    
+    Math::Vector3D direction = Math::Vector3D(px, py, -1.0).normalize();
     return RayTracer::Ray(origin, direction);
 }
 
